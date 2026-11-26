@@ -1,7 +1,7 @@
 const PROMISES = [
   {
     title: "End-to-end encrypted",
-    body: "Messages, photos, voice notes and files are locked on your device. No government, no military, no hacker — not even us — can open them.",
+    body: "Messages, photos, voice notes and files are locked on your device, each message with its own key that is deleted once read (a double ratchet, as in Signal). No government, no military, no hacker — not even us — can open them.",
   },
   {
     title: "Delivered, then deleted",
