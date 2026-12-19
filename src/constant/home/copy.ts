@@ -5,6 +5,7 @@ export type NavItem = { label: string; href: string };
 export type HomeCopy = {
   nav: NavItem[];
   auth: {
+    services: string;
     github: string;
   };
   hero: {
@@ -23,6 +24,7 @@ export type HomeCopy = {
 export const HOME_COPY_EN: HomeCopy = {
   nav: [],
   auth: {
+    services: "Services",
     github: "GitHub",
   },
   hero: {
@@ -30,14 +32,14 @@ export const HOME_COPY_EN: HomeCopy = {
     headline: "Software that",
     headlineAccent: "respects people.",
     tagline:
-      "AbabilX is the company behind AbabilX Chat, an end-to-end encrypted messenger, and AbabilX Workspace, the tools teams run their day on. Private by design: no email, phone number or personal details needed, and an open-source Android app.",
+      "AbabilX builds private, local-first software: AbabilX Chat (end-to-end encrypted messenger), AbabilX Workspace (boards for teams), and Folio Note (offline notes for people and their AI agents).",
     chatCta: "AbabilX Chat",
     workspaceCta: "AbabilX Workspace",
   },
   stats: [
     "AbabilX Chat — no email or phone number needed",
+    "Folio Note — offline notes & local MCP",
     "AbabilX Workspace — for teams",
-    "Open-source Android app",
   ],
   languageEn: "English",
   languageBn: "বাংলা",
@@ -46,6 +48,7 @@ export const HOME_COPY_EN: HomeCopy = {
 export const HOME_COPY_BN: HomeCopy = {
   nav: [],
   auth: {
+    services: "সার্ভিসেস",
     github: "GitHub",
   },
   hero: {
@@ -53,14 +56,14 @@ export const HOME_COPY_BN: HomeCopy = {
     headline: "এমন সফটওয়্যার,",
     headlineAccent: "যা মানুষকে সম্মান করে।",
     tagline:
-      "AbabilX হলো AbabilX Chat (এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার) আর AbabilX Workspace (টিমের প্রতিদিনের কাজের টুল)-এর পেছনের প্রতিষ্ঠান। শুরু থেকেই প্রাইভেট: ইমেইল, ফোন নম্বর বা কোনো ব্যক্তিগত তথ্য লাগে না, আর Android অ্যাপটি ওপেন সোর্স।",
+      "AbabilX বানায় প্রাইভেট ও লোকাল-ফার্স্ট সফটওয়্যার: AbabilX Chat (এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার), AbabilX Workspace (টিমের কাজের টুল), আর Folio Note (মানুষ ও তাদের AI এজেন্টের জন্য অফলাইন নোট অ্যাপ)।",
     chatCta: "AbabilX Chat",
     workspaceCta: "AbabilX Workspace",
   },
   stats: [
     "AbabilX Chat — ইমেইল বা ফোন নম্বর লাগে না",
+    "Folio Note — অফলাইন নোট ও লোকাল MCP",
     "AbabilX Workspace — টিমের জন্য",
-    "ওপেন সোর্স Android অ্যাপ",
   ],
   languageEn: "English",
   languageBn: "বাংলা",

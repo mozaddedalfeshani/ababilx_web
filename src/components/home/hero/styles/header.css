@@ -29,3 +29,13 @@
 .vx-logo-suffix {
   font-weight: 400;
 }
+
+.vx-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vx-header-link {
+  padding: 0 16px;
+}

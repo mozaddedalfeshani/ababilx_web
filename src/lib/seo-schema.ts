@@ -2,6 +2,9 @@ import {
   CHAT_NAME,
   CONTACT_EMAIL,
   DEFAULT_DESCRIPTION,
+  FOLIO_NOTE_NAME,
+  FOLIO_NOTE_REPO_URL,
+  FOLIO_NOTE_URL,
   FOUNDER_NAME,
   GITHUB_ORG_URL,
   MOBILE_SOURCE_URL,
@@ -38,6 +41,7 @@ export function generateOrganizationSchema() {
     brand: [
       { "@type": "Brand", name: CHAT_NAME, url: WEB_CHAT_URL },
       { "@type": "Brand", name: WORKSPACE_NAME, url: WORKSPACE_URL },
+      { "@type": "Brand", name: FOLIO_NOTE_NAME, url: FOLIO_NOTE_URL },
     ],
     sameAs: [GITHUB_ORG_URL, PLAY_STORE_URL],
     contactPoint: {
@@ -129,14 +133,31 @@ export function generateSoftwareApplicationSchema() {
       url: WORKSPACE_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, Desktop, Mobile",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
-      },
+      offers: FREE_OFFER,
+      publisher: PUBLISHER,
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${FOLIO_NOTE_URL}/#application`,
+      name: FOLIO_NOTE_NAME,
+      description:
+        "Offline-first notes and boards for people and their own AI agents. Stored locally in SQLite with Arc-style spaces, built-in PDF/Excel/Word/image viewers, interactive file map, and a local MCP server.",
+      url: FOLIO_NOTE_URL,
+      downloadUrl: FOLIO_NOTE_URL,
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "macOS, Windows",
+      offers: FREE_OFFER,
+      publisher: PUBLISHER,
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${FOLIO_NOTE_REPO_URL}#source`,
+      name: `${FOLIO_NOTE_NAME} — source code`,
+      codeRepository: FOLIO_NOTE_REPO_URL,
+      programmingLanguage: ["Rust", "TypeScript"],
+      runtimePlatform: "macOS, Windows",
+      targetProduct: { "@id": `${FOLIO_NOTE_URL}/#application` },
+      publisher: PUBLISHER,
     },
   ];
 }
