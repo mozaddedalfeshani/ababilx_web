@@ -11,13 +11,15 @@ type Props = {
   subtitle: string;
   highlight: { title: string; body: ReactNode };
   sections: GuideSection[];
+  /** Replaces the privacy contact line. */
+  contact?: ReactNode;
   updated: string;
 };
 
 const LINK = "text-[#6366f1] hover:underline";
 
-/** Shared layout for the account and data deletion guides. */
-export default function DeletionGuide({ title, subtitle, highlight, sections, updated }: Props) {
+/** Shared layout for the account and data deletion guides and child safety. */
+export default function DeletionGuide({ title, subtitle, highlight, sections, contact, updated }: Props) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#050508] to-[#0c0c14] text-[#f1f5f9] py-12 px-4">
       <div className="max-w-4xl mx-auto">
@@ -48,11 +50,15 @@ export default function DeletionGuide({ title, subtitle, highlight, sections, up
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">Contact</h2>
           <p className="text-[#cbd5e1] leading-7">
-            Privacy questions and requests:{" "}
-            <a href="mailto:info@ababilx.com" className={LINK}>
-              info@ababilx.com
-            </a>
-            . We reply within 30 days, as the GDPR, CCPA and LGPD require.
+            {contact ?? (
+              <>
+                Privacy questions and requests:{" "}
+                <a href="mailto:info@ababilx.com" className={LINK}>
+                  info@ababilx.com
+                </a>
+                . We reply within 30 days, as the GDPR, CCPA and LGPD require.
+              </>
+            )}
           </p>
         </section>
 

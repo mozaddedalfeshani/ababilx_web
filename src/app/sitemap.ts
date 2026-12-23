@@ -41,5 +41,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/child-safety`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
   ];
 }

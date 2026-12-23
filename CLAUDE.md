@@ -12,7 +12,8 @@ ababilx_main/
 │   ├── page.tsx                  # → HomePageClient
 │   ├── privacy-policy/page.tsx   # all legal docs (same as Workspace frontend)
 │   ├── account-deletion/page.tsx
-│   └── data-deletion/page.tsx
+│   ├── data-deletion/page.tsx
+│   └── child-safety/page.tsx     # Google Play reads it: app name must match the listing
 ├── src/components/legal/legal-markdown/
 ├── src/components/home/
 │   ├── hero/                     # whole landing viewport: header + hero + facts row
