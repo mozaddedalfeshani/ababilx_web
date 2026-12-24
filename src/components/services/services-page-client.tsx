@@ -7,10 +7,16 @@ import { FaGithub } from "react-icons/fa";
 import { heroSans, heroSerif } from "@/components/home/hero/fonts";
 import { HomeLocaleProvider, useHomeLocale } from "@/components/home/shared/use-home-locale";
 import { getServicesCopy } from "@/constant/services/copy";
-import { formatDownloadSize, type FolioNoteRelease } from "@/lib/folio-note-release";
+import {
+  FOLIO_NOTE_MAC_INSTALL_CMD,
+  FOLIO_NOTE_WIN_INSTALL_CMD,
+  formatDownloadSize,
+  type FolioNoteRelease,
+} from "@/lib/folio-note-release";
 import { FOLIO_NOTE_REPO_URL } from "@/lib/seo";
 import InstallCommandBox from "./install-command-box";
 import ServicesHeader from "./services-header";
+import TalkDesktopSection from "./talk-desktop-section";
 import "./services.css";
 
 function ServicesContent({ release }: { release: FolioNoteRelease }) {
@@ -100,6 +106,8 @@ function ServicesContent({ release }: { release: FolioNoteRelease }) {
               <div className="sv-featured-side">
                 <InstallCommandBox
                   label={copy.installLabel}
+                  macCommand={FOLIO_NOTE_MAC_INSTALL_CMD}
+                  winCommand={FOLIO_NOTE_WIN_INSTALL_CMD}
                   macTab={copy.macTab}
                   winTab={copy.winTab}
                   copyLabel={copy.copyLabel}
@@ -116,6 +124,8 @@ function ServicesContent({ release }: { release: FolioNoteRelease }) {
               </div>
             </div>
           </section>
+
+          <TalkDesktopSection locale={locale} copy={copy} />
 
           <section className="sv-section" aria-labelledby="all-projects-heading">
             <h2 id="all-projects-heading" className="sv-section-heading">

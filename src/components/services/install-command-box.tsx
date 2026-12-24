@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
 
-import { FOLIO_NOTE_MAC_INSTALL_CMD, FOLIO_NOTE_WIN_INSTALL_CMD } from "@/lib/folio-note-release";
-
 interface InstallCommandBoxProps {
   label: string;
+  macCommand: string;
+  winCommand: string;
   macTab: string;
   winTab: string;
   copyLabel: string;
@@ -17,6 +17,8 @@ type OsTab = "mac" | "win";
 
 export default function InstallCommandBox({
   label,
+  macCommand,
+  winCommand,
   macTab,
   winTab,
   copyLabel,
@@ -25,7 +27,7 @@ export default function InstallCommandBox({
   const [os, setOs] = useState<OsTab>("mac");
   const [copied, setCopied] = useState(false);
 
-  const command = os === "mac" ? FOLIO_NOTE_MAC_INSTALL_CMD : FOLIO_NOTE_WIN_INSTALL_CMD;
+  const command = os === "mac" ? macCommand : winCommand;
 
   async function handleCopy() {
     try {

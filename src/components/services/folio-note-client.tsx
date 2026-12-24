@@ -7,7 +7,12 @@ import { FaGithub } from "react-icons/fa";
 import { heroSans, heroSerif } from "@/components/home/hero/fonts";
 import { HomeLocaleProvider, useHomeLocale } from "@/components/home/shared/use-home-locale";
 import { getServicesCopy } from "@/constant/services/copy";
-import { formatDownloadSize, type FolioNoteRelease } from "@/lib/folio-note-release";
+import {
+  FOLIO_NOTE_MAC_INSTALL_CMD,
+  FOLIO_NOTE_WIN_INSTALL_CMD,
+  formatDownloadSize,
+  type FolioNoteRelease,
+} from "@/lib/folio-note-release";
 import { FOLIO_NOTE_REPO_URL } from "@/lib/seo";
 import InstallCommandBox from "./install-command-box";
 import ServicesHeader from "./services-header";
@@ -96,6 +101,8 @@ function FolioNoteContent({ release }: { release: FolioNoteRelease }) {
             <div className="sv-folio-install-wrap">
               <InstallCommandBox
                 label={copy.installLabel}
+                macCommand={FOLIO_NOTE_MAC_INSTALL_CMD}
+                winCommand={FOLIO_NOTE_WIN_INSTALL_CMD}
                 macTab={copy.macTab}
                 winTab={copy.winTab}
                 copyLabel={copy.copyLabel}
