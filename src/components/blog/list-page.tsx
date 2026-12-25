@@ -21,7 +21,7 @@ export default function BlogListPage({ locale, product }: BlogListPageProps) {
   return (
     <SiteShell locale={locale} path={product ? `/${product.slug}/blog` : "/blog"}>
       <div data-product={product?.slug}>
-        <header className={styles.listHead}>
+        <header className={`clouds ${styles.listHead}`}>
           <div className={`wrap ${styles.listHeadGrid}`}>
             <div>
               <h1>{product ? copy.guides(product.name) : copy.blogTitle}</h1>

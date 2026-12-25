@@ -32,7 +32,7 @@ export default async function ProductPage({ product, locale }: { product: Produc
       />
 
       <article data-product={product.slug}>
-        <header className={styles.hero}>
+        <header className={`clouds ${styles.hero}`}>
           <div className={`wrap ${styles.heroGrid}`}>
             <div className={styles.words}>
               <p className={styles.name}>
@@ -73,7 +73,7 @@ export default async function ProductPage({ product, locale }: { product: Produc
         {release && <FolioDownload release={release} locale={locale} />}
 
         {product.slug === "talk" && (
-          <section className={`wrap ${styles.section}`}>
+          <section id="install" className={`wrap ${styles.section}`}>
             <h2>{copy.install}</h2>
             <p className={styles.lead}>{copy.installText}</p>
             <InstallCommand
@@ -96,7 +96,10 @@ export default async function ProductPage({ product, locale }: { product: Produc
           <h2>{copy.questions}</h2>
           <div className={styles.faqs}>
             {text.faqs.map(({ question, answer }) => (
-              <div key={question} className="rise"><h3>{question}</h3><p>{answer}</p></div>
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
             ))}
           </div>
         </section>
@@ -111,7 +114,7 @@ export default async function ProductPage({ product, locale }: { product: Produc
 
       <section className={`wrap ${styles.section} ${styles.others}`}>
         <h2>{copy.otherApps}</h2>
-        <div className={`flock ${styles.tiles}`}>
+        <div className={styles.tiles}>
           {otherProducts.map((other) => (
             <ProductTile key={other.slug} product={other} locale={locale} />
           ))}

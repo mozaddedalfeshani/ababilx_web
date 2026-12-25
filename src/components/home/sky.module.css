@@ -1,0 +1,152 @@
+.hero {
+  --accent: var(--blue);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#ffffff38, transparent 22%), linear-gradient(100deg, #c5e4fe, #b7dcfb 40%, #9fcffc 75%);
+  color: var(--sky-ink);
+}
+.hero:has([value="sunset"]:checked) {
+  --accent: #994125;
+  background: linear-gradient(105deg, #ffdabf, #e9b9c9 30%, #c8a5cb 72%);
+}
+.hero:has([value="night"]:checked) {
+  --accent: #b9d7ff;
+  background: linear-gradient(100deg, #000c2c, #02123a);
+}
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  object-fit: fill;
+  mask-image: linear-gradient(transparent, #000 9%, #000 84%, transparent);
+  opacity: 0;
+}
+.hero:not(:has([value="sunset"]:checked, [value="night"]:checked)) [data-scene="day"],
+.hero:has([value="sunset"]:checked) [data-scene="sunset"],
+.hero:has([value="night"]:checked) [data-scene="night"] { opacity: 1; }
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 80%, #ffffff6b 88%, white 100%);
+}
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(550px, 43.5vw, 720px);
+  padding-block: 124px 88px;
+}
+.intro { width: 51%; }
+.intro h1 {
+  font-size: clamp(2.9rem, 5.55vw, 5.15rem);
+  letter-spacing: -0.056em;
+  font-weight: 650;
+  line-height: 1.03;
+  text-wrap: initial;
+}
+.intro h1 span { display: block; color: var(--accent); }
+.intro:lang(en) h1 span { font-size: 1.23em; letter-spacing: -0.015em; line-height: 1; }
+.intro:lang(bn) h1 { font-size: clamp(2.7rem, 5vw, 4.85rem); letter-spacing: 0; line-height: 1.23; }
+.intro p {
+  margin: 24px 0 30px;
+  max-width: 25em;
+  font-size: clamp(1.05rem, 1.4vw, 1.26rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  color: color-mix(in srgb, currentColor 86%, transparent);
+}
+.explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 12px 25px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 999px;
+  font-size: 1.03rem;
+  font-weight: 600;
+  box-shadow: 0 5px 14px #10295016;
+}
+.hero:has([value="night"]:checked) .explore { background: white; color: var(--ink); }
+.hero .explore:hover { background: var(--accent); }
+.switch {
+  display: flex;
+  position: absolute;
+  bottom: 8%;
+  right: var(--gutter);
+  color: #375372;
+  border-radius: 99px;
+  border: 1px solid #ffffffa1;
+  background: #ffffff73;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 3px 18px #1b3b6012;
+}
+.switch label {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+}
+.switch input {
+  position: absolute;
+  appearance: none;
+  inset: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.switch svg { pointer-events: none; z-index: 1; }
+.switch input:hover { background: #ffffff70; }
+.switch input:checked {
+  background: white;
+  box-shadow: 0 1px 6px #152e5d27;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+.switch input:checked + svg { color: var(--ink); stroke-width: 2.2; }
+.switch input:focus-visible { outline: 3px solid var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .scene { transition: opacity 0.4s ease; }
+  .explore svg { transition: translate 0.25s ease; }
+  .explore:hover svg { translate: 0 3px; }
+}
+@media (min-width: 1750px) {
+  .scene {
+    max-width: 1750px;
+    margin: auto;
+    mask-image: linear-gradient(transparent, black 9%, black 84%, transparent),
+                linear-gradient(90deg, transparent, black 8% 92%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 1024px) {
+  .inner { min-height: 510px; }
+  .scene { height: 39vw; bottom: 7%; }
+  .intro { width: 50%; }
+  .intro p { max-width: 23em; }
+}
+@media (max-width: 760px) {
+  .inner { display: block; padding-block: 100px calc(56vw + 70px); }
+  .scene {
+    height: 60vw;
+    object-fit: cover;
+    object-position: 96% center;
+    bottom: 24px;
+    mask-image: linear-gradient(transparent, black 13%, black 85%, transparent);
+  }
+  .hero { background: linear-gradient(145deg, #e1f2ff, #b0d8fc 57%, #9fcffc 80%); }
+  .hero:has([value="sunset"]:checked) { background: linear-gradient(140deg, #ffdec8, #edbdcb 35%, #c7a2ca 70%); }
+  .hero::after { background: linear-gradient(transparent 86%, white); }
+  .intro { width: 100%; text-align: center; }
+  .intro h1 { font-size: clamp(2.35rem, 11.8vw, 4rem); }
+  .intro:lang(bn) h1 { font-size: clamp(2.1rem, 10.5vw, 3.6rem); }
+  .intro p { margin: 17px auto 22px; max-width: 26em; font-size: 1rem; text-wrap: balance; }
+  .explore { min-height: 48px; font-size: 0.95rem; gap: 12px; }
+  .switch { bottom: 14px; left: 50%; right: auto; translate: -50%; }
+}

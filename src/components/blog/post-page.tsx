@@ -33,7 +33,7 @@ export default function PostPage({ product, post, locale }: PostPageProps) {
         dangerouslySetInnerHTML={{ __html: toJsonLd(blogPostSchema(product, post, locale)) }}
       />
       <article data-product={product.slug}>
-        <header className={styles.postHead}>
+        <header className={`clouds ${styles.postHead}`}>
           <div className={styles.column}>
             <nav className={styles.trail}>
               <Link href={productPath} className="text-link">{product.name}</Link>

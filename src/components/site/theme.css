@@ -1,12 +1,15 @@
 /* Look of the public site. Every rule starts at .site so the legal pages keep their own style. */
 .site {
-  --ink: #0c0d10;
-  --soft: #4a4e57;
+  --ink: #0c1c32;
+  --blue: #2058ae;
+  --sky-ink: var(--ink);
+  --soft: #475669;
   --line: #dcdee3;
   --paper: #ffffff;
   --tint: #eef0f3;
-  --strong: #0c0d10;
-  --gutter: max(16px, 4vw);
+  --clouds: url(/sky/clouds.webp);
+  --strong: var(--ink);
+  --gutter: clamp(20px, 6vw, 100px);
   --radius: 22px;
   min-height: 100vh;
   background: var(--paper);
@@ -18,6 +21,11 @@
   overflow-x: clip;
 }
 
+.site:has([name="sky"][value="night"]:checked) { --sky-ink: white; }
+@media (max-width: 760px) {
+  .site { --gutter: max(18px, 4.5vw); }
+}
+
 /* The colours of each product: tint = its area, strong = its buttons and links. */
 .site [data-product="talk"] { --tint: #cfe2ff; --strong: #0f45b8; }
 .site [data-product="folio-note"] { --tint: #ffdcc8; --strong: #a33a10; }
@@ -25,6 +33,16 @@
 .site [data-product="guard"] { --tint: #bdeedb; --strong: #10243d; }
 .site [data-product="workspace"] { --tint: #e3d5f8; --strong: #54289a; }
 .site [data-product="paper"] { --tint: #d2ecc6; --strong: #1d6129; }
+
+/* Keep the light and shade of the painted sky in each app's colour. */
+.site .clouds {
+  background: linear-gradient(110deg, #fffc, #fff1 80%), var(--clouds) center bottom / cover, var(--tint);
+  background-blend-mode: normal, luminosity;
+}
+
+.site .sky-link:focus-visible, .site:has([value="night"]:checked) header :focus-visible {
+  outline-color: currentColor;
+}
 
 /* :where() keeps these weak, so a component can set its own heading size. */
 :where(.site) :is(h1, h2, h3) {
@@ -53,7 +71,7 @@
 
 .wrap {
   width: 100%;
-  max-width: calc(1240px + 2 * var(--gutter));
+  max-width: calc(1200px + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }

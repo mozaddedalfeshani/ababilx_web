@@ -1,33 +1,56 @@
 .tile {
-  position: relative;
   display: flex;
+  isolation: isolate;
   flex-direction: column;
-  min-width: 0;
-  min-height: 306px;
-  padding: 18px 18px 0;
+  align-items: flex-start;
+  position: relative;
+  min-height: 100%;
   border-radius: var(--radius);
-  background: var(--tint);
-  overflow: hidden;
+  padding: clamp(22px, 2.1vw, 31px);
+  background: linear-gradient(125deg, #ffffff80, transparent), var(--tint);
+  overflow: clip;
+  container-type: inline-size;
 }
-.name { font-size: 1.2rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-.kind { margin-top: 2px; color: var(--strong); font-size: 0.95rem; font-weight: 600; }
-.short { margin-top: 8px; font-size: 0.95rem; line-height: 1.4; }
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--clouds) right bottom / cover;
+  mix-blend-mode: luminosity;
+  opacity: 0.36;
+}
+.name { font-size: clamp(1.25rem, 8cqi, 1.7rem); font-weight: 680; line-height: 1.17; letter-spacing: -0.045em; }
+.kind {
+  margin-block: 5px clamp(55px, 24cqi, 88px);
+  color: var(--strong);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: auto;
+  border-radius: 50%;
+  background: #ffffffa8;
+}
 .bird {
-  width: 82%;
-  max-width: 210px;
+  position: absolute;
+  z-index: -1;
+  width: min(51%, 214px);
+  bottom: 4%;
+  right: 3%;
   height: auto;
-  margin: auto 0 14px auto;
-  padding-top: 8px;
-  transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
 }
-.tile:hover .bird { scale: 1.08; }
-.tile:hover .name { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 700px) {
-  .tile { min-height: 238px; padding: 14px 14px 0; }
-  .name { font-size: 1.05rem; }
-  .kind, .short { font-size: 0.875rem; }
+.tile:hover .arrow, .tile:focus-visible .arrow { background: var(--ink); color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .bird { transition: transform 0.45s cubic-bezier(.22,.75,.25,1); }
+  .tile:hover .bird, .tile:focus-visible .bird { transform: translate(3%, -3%) rotate(-4deg) scale(1.045); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bird { transition: none; }
-  .tile:hover .bird { scale: none; }
+@container (width < 245px) {
+  .bird { width: 55%; }
+  .kind { font-size: 0.94rem; }
 }

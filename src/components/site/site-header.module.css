@@ -1,28 +1,85 @@
 .header {
+  position: relative;
+  z-index: 5;
+  font-weight: 550;
+  font-size: 1rem;
+}
+.header[data-home="true"] {
+  position: absolute;
+  inset: 0 0 auto;
+  color: var(--sky-ink);
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 88px;
+}
+.brand, .tools, .nav, .contact, .language, .nav > a, .nav summary, .desktop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 76px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   min-height: 44px;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
 }
-.nav {
+.brand { justify-self: start; gap: 9px; font-size: 1.65rem; font-weight: 750; letter-spacing: -0.055em; }
+.brand img { width: 36px; height: auto; }
+:global(.site:has([value="night"]:checked)) .brand img {
+  background: white;
+  padding: 5px;
+  border-radius: 50%;
+}
+.nav { gap: clamp(22px, 3vw, 46px); }
+.nav > a:hover, .language:hover, .nav summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+.nav details { position: relative; }
+.nav summary { list-style: none; cursor: pointer; }
+.nav summary::-webkit-details-marker { display: none; }
+.desktop { gap: 5px; }
+.nav details[open] .desktop svg { rotate: 180deg; }
+.tools { justify-self: end; gap: clamp(16px, 2vw, 30px); }
+.language, .contact { gap: 8px; }
+.contact {
+  padding: 8px 19px;
+  background: var(--ink);
+  color: white;
+  border-radius: 99px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.contact:hover { background: var(--blue); }
+:global(.site:has([value="night"]:checked)) .tools .contact { background: white; color: var(--ink); }
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -22px;
+  width: 280px;
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 46px #17285524, 0 1px 5px #17285512;
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+}
+.dropdown > a {
   display: flex;
-  gap: clamp(2px, 1.5vw, 18px);
-  font-weight: 500;
-}
-.nav a {
-  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-inline: 8px;
+  gap: 14px;
+  min-height: 48px;
+  padding-inline: 12px;
+  border-radius: 12px;
 }
-.nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.dropdown > a:hover { background: var(--tint); }
+.all { justify-content: space-between; font-weight: 700; }
+.mobile, .extras { display: none; }
+@media (max-width: 820px) {
+  .bar { grid-template-columns: 1fr auto auto; min-height: 72px; gap: 18px; }
+  .brand { font-size: 1.375rem; gap: 6px; }
+  .brand img { width: 28px; }
+  .nav { order: 1; }
+  .desktop, .nav > a, .tools .contact { display: none; }
+  .mobile { display: flex; align-items: center; justify-content: center; width: 44px; font-size: 0; }
+  .nav summary { margin-right: -10px; }
+  .dropdown { left: auto; right: 0; width: min(340px, 92vw); }
+  .extras { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px; padding: 10px 6px 4px; border-top: 1px solid var(--line); }
+  .extras a { display: flex; align-items: center; min-height: 44px; }
+  .extras .contact { justify-content: center; flex: 1 0 100%; }
+}
