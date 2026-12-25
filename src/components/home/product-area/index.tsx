@@ -21,7 +21,7 @@ export default function ProductArea({ product, locale }: { product: Product; loc
   return (
     <section data-product={product.slug} className={styles.area}>
       <div className={`wrap ${styles.grid}`}>
-        <div className={styles.words}>
+        <div className={`rise ${styles.words}`}>
           <p className={styles.name}>
             <Image src={product.icon} alt="" width={40} height={40} unoptimized />
             <span translate="no">{product.name}</span>
@@ -36,7 +36,7 @@ export default function ProductArea({ product, locale }: { product: Product; loc
             </Link>
           </div>
         </div>
-        <ProductVisual slug={product.slug} locale={locale} />
+        <div className="rise"><ProductVisual slug={product.slug} locale={locale} /></div>
       </div>
     </section>
   );

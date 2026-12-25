@@ -27,6 +27,7 @@ assets/og/                         PNG birds for share pictures (the image rende
 
 - **New app:** add `src/content/products/<slug>.ts`, list it in `index.ts`, add its colour in `theme.css` and `app/og/[product]/route.tsx`, a picture case in `product-visual`, and icon + bird in `public/products/` + `assets/og/`. Home, sitemap, footer and structured data follow by themselves.
 - **New post:** add both `.en.md` and `.bn.md`. Front matter: title, description, date, updated. Supported markdown: `##`, `###`, paragraphs, flat lists, bold, code, links. Tests check lengths and links.
+- **Motion** lives only in `components/site/motion.css` (`fly-in`, `rise`, `pop`; a parent with `flock` staggers birds). CSS only, off under reduced motion, pinned by `motion.test.mjs`. A parent of `rise`/`pop` needs `overflow: clip`, never `hidden`: `hidden` freezes them.
 - **Company mark** is the black swallow, `public/company-mark.png` (from `ababilx-mobile/assets/icon/icon.png`). Do not redraw or recolour it. The coloured paper birds are pictures of the apps, not logos.
 
 ## Commands

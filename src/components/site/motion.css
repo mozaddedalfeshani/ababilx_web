@@ -1,0 +1,44 @@
+/* All motion of the public site. Uses only opacity and movement, so it stays light on phones. */
+@media (prefers-reduced-motion: no-preference) {
+  /* A bird flies in once, then floats gently in place. */
+  .fly-in {
+    --wait: calc(var(--order, 0) * 90ms);
+    animation:
+      fly-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wait) both,
+      float 3.2s ease-in-out calc(0.9s + var(--wait)) infinite alternate;
+  }
+  @keyframes fly-in {
+    from { opacity: 0; translate: -70px 46px; rotate: -12deg; }
+  }
+  @keyframes float {
+    from { translate: 0 0; }
+    to { translate: 0 -9px; }
+  }
+
+  /* Birds in a group follow one another. */
+  .flock > :nth-child(2) { --order: 1; }
+  .flock > :nth-child(3) { --order: 2; }
+  .flock > :nth-child(4) { --order: 3; }
+  .flock > :nth-child(5) { --order: 4; }
+  .flock > :nth-child(6) { --order: 5; }
+
+  /* Scrolling moves these while they enter the screen; without browser support they simply stand still. */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .pop {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes rise {
+      from { opacity: 0; translate: 0 56px; }
+    }
+    @keyframes pop {
+      from { opacity: 0; scale: 0.7; }
+    }
+  }
+}

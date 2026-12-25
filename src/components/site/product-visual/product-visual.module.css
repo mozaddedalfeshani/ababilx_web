@@ -22,7 +22,7 @@
   box-shadow: 0 24px 50px -24px rgb(12 13 16 / 0.45);
   font-size: 0.95rem;
   line-height: 1.45;
-  overflow: hidden;
+  overflow: clip;
 }
 .chat { max-width: 440px; margin-inline: auto; }
 .chatTop { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }

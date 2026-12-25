@@ -16,7 +16,7 @@ export default function PostList({ posts, locale, headingLevel: Heading = "h3" }
   return (
     <ul className={styles.list}>
       {posts.map(({ product, slug, title, description, updated }) => (
-        <li key={`${product}/${slug}`} data-product={product}>
+        <li key={`${product}/${slug}`} data-product={product} className="rise">
           <span className={styles.meta}>
             <b>{findProduct(product)?.name}</b>
             <time dateTime={updated}>{formatDate(updated, locale)}</time>

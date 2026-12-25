@@ -6,6 +6,7 @@ import { siteBanglaFont, siteFont } from "./fonts";
 import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 import "./theme.css";
+import "./motion.css";
 
 interface SiteShellProps {
   locale: Locale;

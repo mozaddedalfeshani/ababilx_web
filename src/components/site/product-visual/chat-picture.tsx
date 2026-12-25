@@ -13,9 +13,9 @@ export default function ChatPicture({ locale, label }: { locale: Locale; label: 
       </div>
       <div className={styles.messages}>
         {lines.map((line, index) => (
-          <span key={line} className={`${styles.message} ${index % 2 === 1 ? styles.mine : ""}`}>{line}</span>
+          <span key={line} className={`pop ${styles.message} ${index % 2 === 1 ? styles.mine : ""}`}>{line}</span>
         ))}
-        <span className={styles.call}>{call}</span>
+        <span className={`pop ${styles.call}`}>{call}</span>
       </div>
       <div className={styles.note}>{note}</div>
     </div>

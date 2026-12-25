@@ -25,9 +25,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <div className={styles.intro}>
           <h1>{copy.homeTitle}</h1>
           <p>{copy.homeText}</p>
-          <Image src="/company-mark.png" alt="" width={300} height={310} priority className={styles.mark} />
+          <Image src="/company-mark.png" alt="" width={300} height={310} priority className={`fly-in ${styles.mark}`} />
         </div>
-        <div id="apps" className={styles.tiles}>
+        <div id="apps" className={`flock ${styles.tiles}`}>
           {PRODUCTS.map((product) => (
             <ProductTile key={product.slug} product={product} locale={locale} eager />
           ))}

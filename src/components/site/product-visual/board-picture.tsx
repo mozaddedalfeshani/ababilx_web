@@ -13,7 +13,7 @@ export default function BoardPicture({ locale, label }: { locale: Locale; label:
           <div key={title}>
             <b>{title}</b>
             {cards.map(({ text, by }) => (
-              <span key={text} className={`${styles.card} ${index === lastColumn ? styles.done : ""}`}>
+              <span key={text} className={`pop ${styles.card} ${index === lastColumn ? styles.done : ""}`}>
                 {text}
                 <small>{by}</small>
               </span>

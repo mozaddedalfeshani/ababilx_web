@@ -53,18 +53,18 @@ export default async function ProductPage({ product, locale }: { product: Produc
               height={669}
               sizes="(max-width: 900px) 70vw, 520px"
               priority
-              className={styles.bird}
+              className={`fly-in ${styles.bird}`}
             />
           </div>
         </header>
 
         <section className={`wrap ${styles.section} ${styles.split} ${styles.overview}`}>
-          <div className={styles.visual}><ProductVisual slug={product.slug} locale={locale} /></div>
+          <div className={`rise ${styles.visual}`}><ProductVisual slug={product.slug} locale={locale} /></div>
           <div>
             <h2>{copy.features}</h2>
             <dl className={styles.features}>
               {text.features.map(({ title, text: detail }) => (
-                <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
+                <div key={title} className="rise"><dt>{title}</dt><dd>{detail}</dd></div>
               ))}
             </dl>
           </div>
@@ -96,7 +96,7 @@ export default async function ProductPage({ product, locale }: { product: Produc
           <h2>{copy.questions}</h2>
           <div className={styles.faqs}>
             {text.faqs.map(({ question, answer }) => (
-              <div key={question}><h3>{question}</h3><p>{answer}</p></div>
+              <div key={question} className="rise"><h3>{question}</h3><p>{answer}</p></div>
             ))}
           </div>
         </section>
@@ -111,7 +111,7 @@ export default async function ProductPage({ product, locale }: { product: Produc
 
       <section className={`wrap ${styles.section} ${styles.others}`}>
         <h2>{copy.otherApps}</h2>
-        <div className={styles.tiles}>
+        <div className={`flock ${styles.tiles}`}>
           {otherProducts.map((other) => (
             <ProductTile key={other.slug} product={other} locale={locale} />
           ))}

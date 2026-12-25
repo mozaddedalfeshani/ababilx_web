@@ -38,6 +38,7 @@ export default function BlogListPage({ locale, product }: BlogListPageProps) {
               width={260}
               height={245}
               priority
+              className="fly-in"
             />
           </div>
         </header>

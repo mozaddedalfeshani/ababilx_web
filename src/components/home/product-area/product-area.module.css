@@ -1,4 +1,4 @@
-.area { background: var(--tint); padding-block: clamp(52px, 7vw, 96px); overflow: hidden; }
+.area { background: var(--tint); padding-block: clamp(52px, 7vw, 96px); overflow: clip; }
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

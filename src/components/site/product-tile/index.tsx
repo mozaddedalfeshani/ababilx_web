@@ -32,7 +32,7 @@ export default function ProductTile({ product, locale, eager = false }: ProductT
         height={335}
         sizes="(max-width: 700px) 40vw, 220px"
         loading={eager ? "eager" : "lazy"}
-        className={styles.bird}
+        className={`fly-in ${styles.bird}`}
       />
     </Link>
   );

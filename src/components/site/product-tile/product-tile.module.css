@@ -18,9 +18,9 @@
   height: auto;
   margin: auto 0 14px auto;
   padding-top: 8px;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.tile:hover .bird { transform: translate(6px, -10px) rotate(-3deg); }
+.tile:hover .bird { scale: 1.08; }
 .tile:hover .name { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 700px) {
   .tile { min-height: 238px; padding: 14px 14px 0; }
@@ -29,5 +29,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bird { transition: none; }
-  .tile:hover .bird { transform: none; }
+  .tile:hover .bird { scale: none; }
 }
