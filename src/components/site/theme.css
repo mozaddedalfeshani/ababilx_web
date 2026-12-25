@@ -1,0 +1,88 @@
+/* Look of the public site. Every rule starts at .site so the legal pages keep their own style. */
+.site {
+  --ink: #0c0d10;
+  --soft: #4a4e57;
+  --line: #dcdee3;
+  --paper: #ffffff;
+  --tint: #eef0f3;
+  --strong: #0c0d10;
+  --gutter: max(16px, 4vw);
+  --radius: 22px;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-site), var(--font-site-bn), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* The colours of each product: tint = its area, strong = its buttons and links. */
+.site [data-product="talk"] { --tint: #cfe2ff; --strong: #0f45b8; }
+.site [data-product="folio-note"] { --tint: #ffdcc8; --strong: #a33a10; }
+.site [data-product="wallet"] { --tint: #ffe79a; --strong: #6e4a00; }
+.site [data-product="guard"] { --tint: #bdeedb; --strong: #10243d; }
+.site [data-product="workspace"] { --tint: #e3d5f8; --strong: #54289a; }
+.site [data-product="paper"] { --tint: #d2ecc6; --strong: #1d6129; }
+
+/* :where() keeps these weak, so a component can set its own heading size. */
+:where(.site) :is(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+:where(.site) h1 { font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.5rem); }
+:where(.site) h2 { font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.5rem); }
+:where(.site) h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; }
+.site p { text-wrap: pretty; }
+
+/* Bangla letters are taller and must never be squeezed together. */
+:where(.site[lang="bn"]) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
+:where(.site[lang="bn"]) h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); }
+.site[lang="bn"] { line-height: 1.7; }
+
+.site a:focus-visible,
+.site button:focus-visible,
+.site summary:focus-visible {
+  outline: 3px solid var(--strong);
+  outline-offset: 3px;
+}
+.site ::selection { background: var(--ink); color: #fff; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(1240px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--strong);
+  border-radius: 999px;
+  background: var(--strong);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+.button:hover { background: transparent; color: var(--strong); }
+.button-quiet { background: transparent; color: var(--strong); }
+.button-quiet:hover { background: var(--strong); color: #fff; }
+
+.text-link {
+  color: var(--strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.text-link:hover { text-decoration-thickness: 3px; }

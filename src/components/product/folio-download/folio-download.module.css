@@ -1,0 +1,5 @@
+.download { display: grid; gap: 18px; padding-bottom: clamp(52px, 7vw, 92px); scroll-margin-top: 24px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.buttons:empty { display: none; }
+.notes { max-width: 72ch; }
+.notes p { margin-top: 6px; color: var(--soft); }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export type GuideSection = {
@@ -64,9 +65,9 @@ export default function DeletionGuide({ title, subtitle, highlight, sections, co
 
         <footer className="mt-12 pt-8 border-t border-[#1e293b] text-[#94a3b8] text-sm">
           Last updated: {updated}. Read the full{" "}
-          <a href="/privacy-policy" className={LINK}>
+          <Link href="/privacy-policy" className={LINK}>
             Privacy Policy
-          </a>
+          </Link>
           .
         </footer>
       </div>

@@ -1,0 +1,16 @@
+.area { background: var(--tint); padding-block: clamp(52px, 7vw, 96px); overflow: hidden; }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+.words { display: flex; flex-direction: column; gap: 20px; }
+.name { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; font-weight: 700; }
+.name img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
+.area:nth-of-type(odd) .words { order: 2; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .area:nth-of-type(odd) .words { order: 0; }
+}

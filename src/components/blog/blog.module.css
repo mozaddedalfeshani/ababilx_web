@@ -1,0 +1,24 @@
+.column { width: 100%; max-width: calc(720px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.postHead { background: var(--tint); padding-block: clamp(32px, 5vw, 64px); }
+.postHead h1 { margin-block: 18px 14px; }
+.trail { display: flex; gap: 18px; }
+
+.about { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 28px; }
+.about > img { width: 100%; height: auto; }
+.about p { margin-block: 8px 18px; }
+.aboutActions { display: flex; flex-wrap: wrap; gap: 10px; }
+.aboutActions a + a { background: transparent; color: var(--strong); }
+
+.more { padding-block: clamp(44px, 6vw, 80px); }
+.more > h2 { margin-bottom: 22px; }
+.more h2 { font-size: 1.3rem; line-height: 1.3; }
+
+.listHead { background: var(--tint); overflow: hidden; }
+.listHeadGrid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding-block: 36px; }
+.listHeadGrid p { max-width: 56ch; margin-block: 12px 16px; font-size: 1.15rem; }
+.listHeadGrid img { width: clamp(110px, 22vw, 240px); height: auto; }
+
+@media (max-width: 600px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about > img { width: 150px; }
+}

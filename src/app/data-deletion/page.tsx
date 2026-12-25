@@ -1,5 +1,6 @@
 /* eslint-disable react/no-unescaped-entities -- legal prose */
 import type { Metadata } from "next";
+import Link from "next/link";
 import DeletionGuide, { type GuideSection } from "@/components/legal/deletion-guide";
 import { buildPageMetadata, generateBreadcrumbSchema } from "@/lib/seo";
 
@@ -79,7 +80,7 @@ const SECTIONS: GuideSection[] = [
     intro: "For data you cannot delete in the app, email us with the subject \"Data Deletion Request\" and say what you want removed. We confirm it within 30 days.",
     items: [
       <>Workspace Board cards and Wall posts can be deleted by their author or by the workspace owner.</>,
-      <>To delete everything, see <a href="/account-deletion" className="text-[#6366f1] hover:underline">Delete your account</a>.</>,
+      <>To delete everything, see <Link href="/account-deletion" className="text-[#6366f1] hover:underline">Delete your account</Link>.</>,
     ],
   },
 ];

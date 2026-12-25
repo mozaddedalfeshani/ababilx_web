@@ -1,0 +1,14 @@
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 0.95rem; }
+.meta b { color: var(--strong); font-weight: 600; }
+.list a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.list li:hover a { text-decoration: underline; text-underline-offset: 4px; }

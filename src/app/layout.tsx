@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+import { toJsonLd } from "@/lib/json-ld";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -51,13 +52,6 @@ export const metadata: Metadata = {
     email: false,
   },
   keywords: KEYWORDS,
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "/",
-      "bn-BD": "/",
-    },
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -120,7 +114,7 @@ function RootStructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(rootSchema) }}
+      dangerouslySetInnerHTML={{ __html: toJsonLd(rootSchema) }}
     />
   );
 }
