@@ -10,6 +10,7 @@ The company site, www.ababilx.com. It shows every AbabilX app, and each app has 
 /<app>/blog[/<post>]  that app's guides          /blog  all guides
 /bn/...               the same pages in Bangla
 /og/<app>             share picture              /services -> / (308)
+/signin               browser sign-in to our apps (src/lib/app-sign-in.ts); /auth/oauth/authorize is the API's consent page
 /g /u /invite, privacy-policy, account-deletion, data-deletion, child-safety: older pages, own style
 ```
 

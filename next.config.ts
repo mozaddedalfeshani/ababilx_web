@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
 
+import { CONSENT_REWRITE } from "./src/lib/app-sign-in";
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   // The Folio Note page is rebuilt while running and reads its posts from disk.
   outputFileTracingIncludes: {
     "/*": ["./content/**/*", "./assets/og/**/*"],
+  },
+  async rewrites() {
+    return [CONSENT_REWRITE];
   },
   async redirects() {
     return [
