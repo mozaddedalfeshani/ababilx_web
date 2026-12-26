@@ -31,6 +31,20 @@ test("the page names only our own apps, never what the link says", () => {
   }
 });
 
+test("Folio Note is named, and its own request goes through unchanged", () => {
+  const folio = {
+    ...REQUEST,
+    client_id: "ababilx-folio",
+    redirect_uri: "http://127.0.0.1:49999/oauth",
+    scope: "folio",
+  };
+  const app = signInAppFor(folio);
+  expect(app?.name).toBe("Folio Note");
+  expect(app?.keeps).toContain("Your notes stay on your computer");
+  expect(app?.withoutGoogle).not.toContain("phone");
+  expect(Object.fromEntries(new URL(googleSignInUrl(folio)).searchParams)).toEqual({ client: "account", ...folio });
+});
+
 test("only known problems are shown", () => {
   expect(signInProblem("cancelled")).toContain("cancelled");
   expect(signInProblem("account_banned")).toContain("cannot sign in");

@@ -5,7 +5,14 @@ const API_URL = "https://api.ababilx.com";
 
 type Query = Record<string, string | string[] | undefined>;
 
-export type SignInApp = { name: string; icon: string; keeps: string };
+export type SignInApp = {
+  name: string;
+  icon: string;
+  /** What signing in means for the person's own things. */
+  keeps: string;
+  /** What to do for someone who uses Talk without Google. */
+  withoutGoogle: string;
+};
 
 // Keyed by the client id the server knows (services/mcpoauth/first_party.go).
 const APPS = new Map<unknown, SignInApp>([
@@ -15,6 +22,17 @@ const APPS = new Map<unknown, SignInApp>([
       name: "AbabilX Wallet",
       icon: "/products/wallet.png",
       keeps: "Your entries stay safe in your account, even if you change phones.",
+      withoutGoogle:
+        "If you use Talk without Google, install Talk on this phone and sign in from the app instead.",
+    },
+  ],
+  [
+    "ababilx-folio",
+    {
+      name: "Folio Note",
+      icon: "/products/folio-note.png",
+      keeps: "Your notes stay on your computer and are never sent to AbabilX.",
+      withoutGoogle: "If you use Talk without Google, you cannot sign in to Folio Note yet.",
     },
   ],
 ]);

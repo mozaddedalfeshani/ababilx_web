@@ -61,9 +61,7 @@ function GoogleSignIn({ app, googleUrl }: { app: SignInApp; googleUrl: string })
         <FcGoogle aria-hidden="true" className="size-5" />
         Continue with Google
       </a>
-      <p className="mt-6 text-xs text-muted-foreground">
-        If you use Talk without Google, install Talk on this phone and sign in from the app instead.
-      </p>
+      <p className="mt-6 text-xs text-muted-foreground">{app.withoutGoogle}</p>
       <p className="mt-3 text-xs text-muted-foreground">
         No account yet? This makes one. By continuing you accept our{" "}
         <Link href="/privacy-policy" className="underline underline-offset-4">
