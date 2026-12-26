@@ -35,6 +35,16 @@ const APPS = new Map<unknown, SignInApp>([
       withoutGoogle: "If you use Talk without Google, you cannot sign in to Folio Note yet.",
     },
   ],
+  [
+    "ababilx-docs",
+    {
+      name: "AbabilX Docs",
+      icon: "/products/paper.svg",
+      keeps: "Only the notes you share are kept in your account. Your other notes stay in this browser.",
+      withoutGoogle:
+        "If you use Talk without Google, you cannot sign in to Docs yet. You can still write without an account.",
+    },
+  ],
 ]);
 
 const PROBLEMS = new Map<unknown, string>([

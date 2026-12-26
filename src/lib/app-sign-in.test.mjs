@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 import { expect, test } from "bun:test";
 
 import nextConfig from "../../next.config.ts";
@@ -43,6 +45,21 @@ test("Folio Note is named, and its own request goes through unchanged", () => {
   expect(app?.keeps).toContain("Your notes stay on your computer");
   expect(app?.withoutGoogle).not.toContain("phone");
   expect(Object.fromEntries(new URL(googleSignInUrl(folio)).searchParams)).toEqual({ client: "account", ...folio });
+});
+
+test("AbabilX Docs is named, and its own request goes through unchanged", () => {
+  const docs = {
+    ...REQUEST,
+    client_id: "ababilx-docs",
+    redirect_uri: "https://docs.ababilx.com/auth/callback",
+    scope: "docs",
+  };
+  const app = signInAppFor(docs);
+  expect(app?.name).toBe("AbabilX Docs");
+  expect(app?.keeps).toContain("Only the notes you share");
+  expect(app?.withoutGoogle).toContain("without an account");
+  expect(existsSync(new URL(`../../public${app?.icon}`, import.meta.url))).toBe(true);
+  expect(Object.fromEntries(new URL(googleSignInUrl(docs)).searchParams)).toEqual({ client: "account", ...docs });
 });
 
 test("only known problems are shown", () => {
